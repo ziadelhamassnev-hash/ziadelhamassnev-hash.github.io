@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small starter site for your first GitHub Pages project.">
+  <title>My Corner of the Web</title>
+  <style>
+    :root { color-scheme: dark; scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #111719;
+      color: #f8f6e9;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    header, main, footer { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    header { padding: 1.5rem 0; border-bottom: 1px solid #3b4546; }
+    header a { color: inherit; text-decoration: none; font-weight: 700; }
+    .hero {
+      min-height: 31rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 3rem 0;
+    }
+    h1 {
+      margin: 0;
+      font: 400 clamp(3.2rem, 8.5vw, 7.2rem)/.95 Georgia, serif;
+      letter-spacing: -.065em;
+    }
+    h1 em { color: #e7fa8b; }
+    p { max-width: 42ch; color: #cbd4ce; }
+    .button {
+      display: inline-block;
+      margin-top: .6rem;
+      padding: .7rem 1.2rem;
+      border-radius: 100px;
+      color: #111719;
+      background: #e7fa8b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #f5ffc5; }
+    a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+    .art {
+      aspect-ratio: 1;
+      border-radius: 50% 50% 12% 50%;
+      background:
+        repeating-radial-gradient(ellipse at 52% 55%, transparent 0 13px, #17251d99 14px 15px, transparent 16px 23px),
+        radial-gradient(ellipse at 80% 18%, #f1ff9d 0%, #b9d56e 28%, #518d72 59%, #304e4c 83%);
+    }
+    section + section { border-top: 1px solid #3b4546; padding: 2.2rem 0; }
+    h2 { margin: 0; font: 400 clamp(2rem, 5vw, 3rem)/1.1 Georgia, serif; }
+    footer { border-top: 1px solid #3b4546; padding: 1.2rem 0; color: #cbd4ce; }
+    @media (max-width: 620px) {
+      .hero { grid-template-columns: 1fr; }
+      .art { width: min(100%, 17rem); }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header><a href="./">My Corner of the Web</a></header>
+  <main>
+    <section class="hero" aria-labelledby="welcome">
+      <div>
+        <h1 id="welcome">My corner of <em>the web.</em></h1>
+        <p>A little home for the things I make, the things I learn, and whatever comes next.</p>
+        <a class="button" href="#about">About this site</a>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </section>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this site</h2>
+      <p>This is a starter homepage. You can add an introduction, share your work, or turn it into a portfolio.</p>
+    </section>
+  </main>
+  <footer>My Corner of the Web</footer>
+</body>
+</html>
