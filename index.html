@@ -4,63 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0b19">
-<title>My Corner of the Web</title>
+<title>.Neveah's Firmament</title>
 <style>
 :root{color-scheme:dark;--ink:#f6f3ff;--muted:#c7c4df;--line:#aca9ec40;--accent:#d8c8ff}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 24%,#322054 0%,transparent 47%),radial-gradient(ellipse at 12% 80%,#16294d 0%,transparent 46%),#0a0b19;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;width:min(70rem,calc(100% - 2.5rem));margin:auto;padding:clamp(3rem,11vh,9rem) 0 4rem}
-header{max-width:48rem;margin-bottom:3rem}
-h1{font:400 clamp(3.5rem,10vw,8rem)/.91 Georgia,serif;letter-spacing:-.07em;margin:0 0 1.4rem}
-h1 em{color:var(--accent)}
-p{color:var(--muted);margin:.5rem 0 1rem}
-.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:1.1rem;align-items:start}
-section{background:#101126c9;border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,2rem);box-shadow:0 1rem 3rem #02030b40}
-h2{font:400 1.85rem Georgia,serif;margin:0 0 .8rem}
-a{color:var(--accent)}
-ul{padding-left:1.2rem}
-label{display:block;margin-bottom:.35rem}
+.top{position:absolute;z-index:1;top:0;left:0;width:100%;padding:1.15rem clamp(1rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#0a0b19aa}
+h1{font:400 clamp(1.4rem,4vw,2rem)/1.1 Georgia,serif;margin:0}
+h1 em,a{color:var(--accent)}
+nav{color:var(--muted);font-size:.9rem}
+nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:0;padding:0}
+[hidden]{display:none!important}
+main{position:relative;pointer-events:none;display:grid;place-items:center;min-height:100svh;padding:7rem 1rem}
+section{pointer-events:auto;width:min(100%,31rem);background:#111327f2;border:1px solid var(--line);border-radius:1.5rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 1.1rem 5rem #030412a0}
+h2{font:400 clamp(2.25rem,6vw,3.5rem)/1 Georgia,serif;margin:0 0 1.3rem;letter-spacing:-.04em}
+label{display:block;color:var(--muted);margin-bottom:.4rem}
 input,button{font:inherit}
-input[type=url]{width:100%;min-width:0;background:#0b0c1c;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.65rem .75rem}
-.row{display:flex;gap:.5rem;align-items:center}
-button,.file-label{background:var(--accent);color:#1a1234;border:0;border-radius:.6rem;padding:.65rem .85rem;cursor:pointer;white-space:nowrap}
-.file-label{display:inline-block;margin:.8rem 0 0;background:none;border:1px solid var(--line);color:var(--ink)}
-#file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-:focus-visible,#file:focus-visible + label{outline:2px solid #ffdf9d;outline-offset:3px}
-audio{display:block;width:100%;margin-top:.8rem}
-#status{overflow-wrap:anywhere;font-size:.9rem}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
+input[type=search]{width:100%;min-width:0;background:#0b0c1c;color:var(--ink);border:1px solid var(--line);border-radius:.65rem;padding:.7rem .8rem}
+.row{display:flex;gap:.5rem}
+button{background:var(--accent);color:#1a1234;border:0;border-radius:.65rem;padding:.65rem .85rem;cursor:pointer}
+:focus-visible{outline:2px solid #ffdf9d;outline-offset:3px}
+#status{color:var(--muted);margin:.65rem 0}
+#status:empty,#results:empty{display:none}
+#results{list-style:none;padding:0;margin:.55rem 0;max-height:14rem;overflow:auto}
+#results button{width:100%;text-align:left;background:none;color:var(--ink);padding:.55rem .65rem;overflow-wrap:anywhere}
+#results button:hover,#results button[aria-pressed=true]{background:#d8c8ff22}
+#results span{display:block;color:var(--muted);font-size:.88rem}
+iframe{display:block;width:100%;height:152px;border:0;border-radius:.65rem;margin-top:.8rem}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<main>
-<header>
-<h1>My corner of <em>the web.</em></h1>
-<p>A little home for the things I make, the things I learn, and whatever comes next.</p>
+<header class="top">
+  <h1>.Neveah's <em>Firmament</em></h1>
+  <nav aria-label="Socials and links">
+    <span id="links-empty">Socials coming soon</span>
+    <ul id="links" hidden></ul>
+  </nav>
 </header>
-<div class="grid">
-<section aria-labelledby="links-heading">
-<h2 id="links-heading">Socials &amp; links</h2>
-<p id="links-empty">Links coming soon.</p>
-<ul id="links" hidden></ul>
-</section>
-<section aria-labelledby="music-heading">
-<h2 id="music-heading">Music player</h2>
-<form id="music-form">
-<label for="audio-url">Direct audio link</label>
-<div class="row">
-<input id="audio-url" type="url" placeholder="https://example.com/song.mp3" required>
-<button type="submit">Play</button>
-</div>
-</form>
-<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac">
-<label class="file-label" for="file">Choose an audio file</label>
-<audio id="player" controls preload="none" aria-label="Music playback"></audio>
-<p id="status" role="status">Choose a file from your device or paste a direct link to an audio file.</p>
-</section>
-</div>
+<main>
+  <section aria-labelledby="music-heading">
+    <h2 id="music-heading">Find a song</h2>
+    <form id="music-form" role="search">
+      <label for="song">Song title or artist</label>
+      <div class="row">
+        <input id="song" type="search" placeholder="Try Space Song" maxlength="120" required>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="results" aria-label="Song results"></ul>
+    <div id="player"></div>
+  </section>
 </main>
 <script>
   // Add public links here, for example { label: "GitHub", url: "https://github.com/username" }.
@@ -79,97 +75,153 @@ audio{display:block;width:100%;margin-top:.8rem}
     }
   }
 
-  const player = document.querySelector('#player');
-  const fileInput = document.querySelector('#file');
+  const form = document.querySelector('#music-form');
   const status = document.querySelector('#status');
-  let objectUrl;
-  let trackRequest = 0;
+  const results = document.querySelector('#results');
+  const player = document.querySelector('#player');
+  let searchNumber = 0;
+  let cancelSearch = () => {};
 
-  async function playTrack(source, label, local = false) {
-    const request = ++trackRequest;
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
-    objectUrl = local ? source : undefined;
-    player.src = source;
-    status.textContent = label;
-    try {
-      await player.play();
-    } catch (error) {
-      if (request !== trackRequest) return;
-      status.textContent = error.name === 'NotAllowedError'
-        ? 'Press play in the audio controls to start.'
-        : 'Could not play this audio. Try a supported file or a direct HTTPS audio link.';
-    }
-  }
-  player.addEventListener('error', () => {
-    status.textContent = 'Could not load this audio. Try a supported file or a direct HTTPS audio link.';
-  });
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files[0];
-    if (file) playTrack(URL.createObjectURL(file), file.name, true);
-  });
-  document.querySelector('#music-form').addEventListener('submit', event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    const url = new URL(document.querySelector('#audio-url').value);
-    if (url.protocol !== 'https:') {
-      status.textContent = 'Use a direct audio link that starts with https://.';
-      return;
-    }
-    playTrack(url.href, 'Playing from ' + url.hostname);
+    const term = document.querySelector('#song').value.trim();
+    if (!term) return;
+    cancelSearch();
+    results.replaceChildren();
+    status.textContent = 'Searching…';
+    // The iTunes Search API supports callbacks for browser-based search.
+    const callback = 'firmamentSearch' + ++searchNumber;
+    const script = document.createElement('script');
+    const params = new URLSearchParams({ term, media: 'music', entity: 'song', limit: '18', callback });
+    let timeout;
+    const cleanup = () => {
+      clearTimeout(timeout);
+      script.remove();
+      delete window[callback];
+    };
+    const fail = () => {
+      cleanup();
+      status.textContent = 'Search is unavailable right now. Try again in a moment.';
+    };
+    cancelSearch = cleanup;
+    window[callback] = data => {
+      cleanup();
+      const seen = new Set();
+      for (const track of data.results ?? []) {
+        const key = track.trackName + '|' + track.artistName;
+        if (seen.has(key) || !track.trackViewUrl || !track.trackId) continue;
+        const url = new URL(track.trackViewUrl);
+        if (!['music.apple.com', 'itunes.apple.com'].includes(url.hostname)
+            || !url.pathname.includes('/album/')) continue;
+        seen.add(key);
+        url.protocol = 'https:';
+        url.hostname = 'embed.music.apple.com';
+        url.search = new URLSearchParams({ i: track.trackId });
+        const row = document.createElement('li');
+        const button = document.createElement('button');
+        const artist = document.createElement('span');
+        button.type = 'button';
+        button.textContent = track.trackName;
+        button.setAttribute('aria-pressed', 'false');
+        artist.textContent = track.artistName;
+        button.append(artist);
+        button.addEventListener('click', () => {
+          results.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', 'true');
+          const embed = document.createElement('iframe');
+          embed.title = track.trackName + ' by ' + track.artistName + ' on Apple Music';
+          embed.allow = 'autoplay; encrypted-media';
+          embed.src = url.href;
+          player.replaceChildren(embed);
+          status.textContent = 'Play a preview below. Full playback may require Apple Music.';
+        });
+        row.append(button);
+        results.append(row);
+        if (seen.size === 7) break;
+      }
+      status.textContent = seen.size ? 'Choose a song to preview.' : 'No songs found. Try another title or artist.';
+    };
+    script.onerror = fail;
+    script.src = 'https://itunes.apple.com/search?' + params;
+    timeout = setTimeout(fail, 8500);
+    document.head.append(script);
   });
 
   const canvas = document.querySelector('#stars');
   const context = canvas.getContext('2d');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const stars = Array.from({ length: 245 }, () => ({
-    x: Math.random(), y: Math.random(),
-    size: .45 + Math.random() ** 3 * 1.45,
-    depth: .35 + Math.random() * .65,
-    opacity: .26 + Math.random() * .74
-  }));
-  let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;
+  const stars = Array.from({ length: 224 }, (_, index) => {
+    const columns = 16;
+    return {
+      x: (index % columns + .2 + Math.random() * .6) / columns,
+      y: (Math.floor(index / columns) + .2 + Math.random() * .6) / 14,
+      size: .5 + Math.random() ** 3 * 1.25,
+      opacity: .34 + Math.random() * .62,
+      dx: 0, dy: 0
+    };
+  });
+  let pointer, frame = 0;
   function draw() {
+    frame = 0;
+    let moving = false;
     context.clearRect(0, 0, innerWidth, innerHeight);
     for (const star of stars) {
+      const x = star.x * innerWidth;
+      const y = star.y * innerHeight;
+      let dx = 0, dy = 0;
+      if (pointer && !reduceMotion.matches) {
+        const offsetX = x - pointer.x;
+        const offsetY = y - pointer.y;
+        const distance = Math.hypot(offsetX, offsetY);
+        if (distance > 0 && distance < 74) {
+          const force = 13 * (1 - distance / 74) / distance;
+          dx = offsetX * force;
+          dy = offsetY * force;
+        }
+      }
+      if (reduceMotion.matches) {
+        star.dx = star.dy = 0;
+      } else {
+        star.dx += (dx - star.dx) * .19;
+        star.dy += (dy - star.dy) * .19;
+        if (Math.abs(dx - star.dx) + Math.abs(dy - star.dy) > .03) moving = true;
+        else { star.dx = dx; star.dy = dy; }
+      }
       context.fillStyle = 'rgba(224,231,255,' + star.opacity + ')';
       context.beginPath();
-      context.arc(star.x * innerWidth + x * star.depth, star.y * innerHeight + y * star.depth,
-        star.size, 0, Math.PI * 2);
+      context.arc(x + star.dx, y + star.dy, star.size, 0, Math.PI * 2);
       context.fill();
     }
+    if (moving) scheduleDraw();
   }
-  function animate() {
-    frame = 0;
-    if (reduceMotion.matches) return;
-    x += (targetX - x) * .11;
-    y += (targetY - y) * .11;
-    draw();
-    if (Math.abs(targetX - x) + Math.abs(targetY - y) > .05) {
-      frame = requestAnimationFrame(animate);
-    }
+  function scheduleDraw() {
+    if (!frame) frame = requestAnimationFrame(draw);
   }
   function resize() {
     const scale = Math.min(devicePixelRatio || 1, 2);
     canvas.width = innerWidth * scale;
     canvas.height = innerHeight * scale;
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    draw();
+    scheduleDraw();
   }
   if (context) {
     resize();
     addEventListener('resize', resize);
     addEventListener('pointermove', event => {
       if (reduceMotion.matches || event.pointerType === 'touch') return;
-      targetX = (event.clientX / innerWidth - .5) * 28;
-      targetY = (event.clientY / innerHeight - .5) * 28;
-      if (!frame) frame = requestAnimationFrame(animate);
+      pointer = { x: event.clientX, y: event.clientY };
+      scheduleDraw();
     }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => {
+      pointer = undefined;
+      scheduleDraw();
+    });
     reduceMotion.addEventListener('change', () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      x = y = targetX = targetY = 0;
-      draw();
+      pointer = undefined;
+      scheduleDraw();
     });
   }
 </script>
 </body>
 </html>
+
