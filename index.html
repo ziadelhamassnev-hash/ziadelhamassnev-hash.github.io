@@ -1,82 +1,175 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small starter site for your first GitHub Pages project.">
-  <title>My Corner of the Web</title>
-  <style>
-    :root { color-scheme: dark; scroll-behavior: smooth; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #111719;
-      color: #f8f6e9;
-      font: 1rem/1.6 system-ui, sans-serif;
-    }
-    header, main, footer { width: min(100% - 3rem, 68rem); margin-inline: auto; }
-    header { padding: 1.5rem 0; border-bottom: 1px solid #3b4546; }
-    header a { color: inherit; text-decoration: none; font-weight: 700; }
-    .hero {
-      min-height: 31rem;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      align-items: center;
-      gap: 2rem;
-      padding: 3rem 0;
-    }
-    h1 {
-      margin: 0;
-      font: 400 clamp(3.2rem, 8.5vw, 7.2rem)/.95 Georgia, serif;
-      letter-spacing: -.065em;
-    }
-    h1 em { color: #e7fa8b; }
-    p { max-width: 42ch; color: #cbd4ce; }
-    .button {
-      display: inline-block;
-      margin-top: .6rem;
-      padding: .7rem 1.2rem;
-      border-radius: 100px;
-      color: #111719;
-      background: #e7fa8b;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .button:hover { background: #f5ffc5; }
-    a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
-    .art {
-      aspect-ratio: 1;
-      border-radius: 50% 50% 12% 50%;
-      background:
-        repeating-radial-gradient(ellipse at 52% 55%, transparent 0 13px, #17251d99 14px 15px, transparent 16px 23px),
-        radial-gradient(ellipse at 80% 18%, #f1ff9d 0%, #b9d56e 28%, #518d72 59%, #304e4c 83%);
-    }
-    section + section { border-top: 1px solid #3b4546; padding: 2.2rem 0; }
-    h2 { margin: 0; font: 400 clamp(2rem, 5vw, 3rem)/1.1 Georgia, serif; }
-    footer { border-top: 1px solid #3b4546; padding: 1.2rem 0; color: #cbd4ce; }
-    @media (max-width: 620px) {
-      .hero { grid-template-columns: 1fr; }
-      .art { width: min(100%, 17rem); }
-    }
-    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b19">
+<title>My Corner of the Web</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f3ff;--muted:#c7c4df;--line:#aca9ec40;--accent:#d8c8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 24%,#322054 0%,transparent 47%),radial-gradient(ellipse at 12% 80%,#16294d 0%,transparent 46%),#0a0b19;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(70rem,calc(100% - 2.5rem));margin:auto;padding:clamp(3rem,11vh,9rem) 0 4rem}
+header{max-width:48rem;margin-bottom:3rem}
+h1{font:400 clamp(3.5rem,10vw,8rem)/.91 Georgia,serif;letter-spacing:-.07em;margin:0 0 1.4rem}
+h1 em{color:var(--accent)}
+p{color:var(--muted);margin:.5rem 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:1.1rem;align-items:start}
+section{background:#101126c9;border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,2rem);box-shadow:0 1rem 3rem #02030b40}
+h2{font:400 1.85rem Georgia,serif;margin:0 0 .8rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem}
+label{display:block;margin-bottom:.35rem}
+input,button{font:inherit}
+input[type=url]{width:100%;min-width:0;background:#0b0c1c;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.65rem .75rem}
+.row{display:flex;gap:.5rem;align-items:center}
+button,.file-label{background:var(--accent);color:#1a1234;border:0;border-radius:.6rem;padding:.65rem .85rem;cursor:pointer;white-space:nowrap}
+.file-label{display:inline-block;margin:.8rem 0 0;background:none;border:1px solid var(--line);color:var(--ink)}
+#file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible,#file:focus-visible + label{outline:2px solid #ffdf9d;outline-offset:3px}
+audio{display:block;width:100%;margin-top:.8rem}
+#status{overflow-wrap:anywhere;font-size:.9rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header><a href="./">My Corner of the Web</a></header>
-  <main>
-    <section class="hero" aria-labelledby="welcome">
-      <div>
-        <h1 id="welcome">My corner of <em>the web.</em></h1>
-        <p>A little home for the things I make, the things I learn, and whatever comes next.</p>
-        <a class="button" href="#about">About this site</a>
-      </div>
-      <div class="art" aria-hidden="true"></div>
-    </section>
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About this site</h2>
-      <p>This is a starter homepage. You can add an introduction, share your work, or turn it into a portfolio.</p>
-    </section>
-  </main>
-  <footer>My Corner of the Web</footer>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<header>
+<h1>My corner of <em>the web.</em></h1>
+<p>A little home for the things I make, the things I learn, and whatever comes next.</p>
+</header>
+<div class="grid">
+<section aria-labelledby="links-heading">
+<h2 id="links-heading">Socials &amp; links</h2>
+<p id="links-empty">Links coming soon.</p>
+<ul id="links" hidden></ul>
+</section>
+<section aria-labelledby="music-heading">
+<h2 id="music-heading">Music player</h2>
+<form id="music-form">
+<label for="audio-url">Direct audio link</label>
+<div class="row">
+<input id="audio-url" type="url" placeholder="https://example.com/song.mp3" required>
+<button type="submit">Play</button>
+</div>
+</form>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac">
+<label class="file-label" for="file">Choose an audio file</label>
+<audio id="player" controls preload="none" aria-label="Music playback"></audio>
+<p id="status" role="status">Choose a file from your device or paste a direct link to an audio file.</p>
+</section>
+</div>
+</main>
+<script>
+  // Add public links here, for example { label: "GitHub", url: "https://github.com/username" }.
+  const socialLinks = [];
+  const links = document.querySelector('#links');
+  if (socialLinks.length) {
+    document.querySelector('#links-empty').hidden = true;
+    links.hidden = false;
+    for (const { label, url } of socialLinks) {
+      const item = document.createElement('li');
+      const anchor = document.createElement('a');
+      anchor.textContent = label;
+      anchor.href = url;
+      item.append(anchor);
+      links.append(item);
+    }
+  }
+
+  const player = document.querySelector('#player');
+  const fileInput = document.querySelector('#file');
+  const status = document.querySelector('#status');
+  let objectUrl;
+  let trackRequest = 0;
+
+  async function playTrack(source, label, local = false) {
+    const request = ++trackRequest;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = local ? source : undefined;
+    player.src = source;
+    status.textContent = label;
+    try {
+      await player.play();
+    } catch (error) {
+      if (request !== trackRequest) return;
+      status.textContent = error.name === 'NotAllowedError'
+        ? 'Press play in the audio controls to start.'
+        : 'Could not play this audio. Try a supported file or a direct HTTPS audio link.';
+    }
+  }
+  player.addEventListener('error', () => {
+    status.textContent = 'Could not load this audio. Try a supported file or a direct HTTPS audio link.';
+  });
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (file) playTrack(URL.createObjectURL(file), file.name, true);
+  });
+  document.querySelector('#music-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const url = new URL(document.querySelector('#audio-url').value);
+    if (url.protocol !== 'https:') {
+      status.textContent = 'Use a direct audio link that starts with https://.';
+      return;
+    }
+    playTrack(url.href, 'Playing from ' + url.hostname);
+  });
+
+  const canvas = document.querySelector('#stars');
+  const context = canvas.getContext('2d');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stars = Array.from({ length: 245 }, () => ({
+    x: Math.random(), y: Math.random(),
+    size: .45 + Math.random() ** 3 * 1.45,
+    depth: .35 + Math.random() * .65,
+    opacity: .26 + Math.random() * .74
+  }));
+  let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;
+  function draw() {
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    for (const star of stars) {
+      context.fillStyle = 'rgba(224,231,255,' + star.opacity + ')';
+      context.beginPath();
+      context.arc(star.x * innerWidth + x * star.depth, star.y * innerHeight + y * star.depth,
+        star.size, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+  function animate() {
+    frame = 0;
+    if (reduceMotion.matches) return;
+    x += (targetX - x) * .11;
+    y += (targetY - y) * .11;
+    draw();
+    if (Math.abs(targetX - x) + Math.abs(targetY - y) > .05) {
+      frame = requestAnimationFrame(animate);
+    }
+  }
+  function resize() {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * scale;
+    canvas.height = innerHeight * scale;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    draw();
+  }
+  if (context) {
+    resize();
+    addEventListener('resize', resize);
+    addEventListener('pointermove', event => {
+      if (reduceMotion.matches || event.pointerType === 'touch') return;
+      targetX = (event.clientX / innerWidth - .5) * 28;
+      targetY = (event.clientY / innerHeight - .5) * 28;
+      if (!frame) frame = requestAnimationFrame(animate);
+    }, { passive: true });
+    reduceMotion.addEventListener('change', () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      x = y = targetX = targetY = 0;
+      draw();
+    });
+  }
+</script>
 </body>
 </html>
