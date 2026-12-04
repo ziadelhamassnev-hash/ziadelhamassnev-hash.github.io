@@ -3,167 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0b19">
-<title>.Neveah's Firmament</title>
+<meta name="theme-color" content="#090909">
+<title>@myriad.nev</title>
 <style>
-:root{color-scheme:dark;--ink:#f6f3ff;--muted:#c7c4df;--line:#aca9ec40;--accent:#d8c8ff}
+:root{color-scheme:dark;--white:#f6f6f6;--muted:#b8b8b8;--line:#ffffff38}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 24%,#322054 0%,transparent 47%),radial-gradient(ellipse at 12% 80%,#16294d 0%,transparent 46%),#0a0b19;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.top{position:absolute;z-index:1;top:0;left:0;width:100%;padding:1.15rem clamp(1rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#0a0b19aa}
-h1{font:400 clamp(1.4rem,4vw,2rem)/1.1 Georgia,serif;margin:0}
-h1 em,a{color:var(--accent)}
-nav{color:var(--muted);font-size:.9rem}
-nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:0;padding:0}
 [hidden]{display:none!important}
-main{position:relative;pointer-events:none;display:grid;place-items:center;min-height:100svh;padding:7rem 1rem}
-section{pointer-events:auto;width:min(100%,31rem);background:#111327f2;border:1px solid var(--line);border-radius:.3rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 1.1rem 5rem #030412a0}
-label{display:block;color:var(--muted);margin-bottom:.4rem}
-input,button{font:inherit}
-input[type=search]{width:100%;min-width:0;background:#0b0c1c;color:var(--ink);border:1px solid var(--line);border-radius:.2rem;padding:.7rem .8rem}
-.row{display:flex;gap:.5rem}
-button{background:var(--accent);color:#1a1234;border:0;border-radius:.2rem;padding:.65rem .85rem;cursor:pointer}
-:focus-visible{outline:2px solid #ffdf9d;outline-offset:3px}
-#status{color:var(--muted);margin:.65rem 0}
-#status:empty,#results:empty{display:none}
-#results{list-style:none;padding:0;margin:.55rem 0;max-height:14rem;overflow:auto}
-#results button{width:100%;text-align:left;background:none;color:var(--ink);padding:.55rem .65rem;overflow-wrap:anywhere}
-#results button:hover,#results button[aria-pressed=true]{background:#d8c8ff22}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#results button{display:grid;grid-template-columns:2.75rem minmax(0,1fr);align-items:center;gap:.75rem}
-.cover{display:grid;place-items:center;width:2.75rem;height:2.75rem;background:#2b2543;color:var(--accent)}
-.cover img{display:block;width:100%;height:100%;object-fit:cover}
-.track-artist{display:block;color:var(--muted);font-size:.88rem}
-iframe{display:block;width:100%;height:152px;border:0;border-radius:.2rem;margin-top:.8rem}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#242424 0%,#0b0b0b 37%,#050505 68%);color:var(--white);font:1rem/1.5 system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;z-index:1;display:flex;justify-content:center;padding:1.2rem .8rem}
+nav{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap}
+nav a,nav button{background:#0b0b0be8;border:1px solid var(--line);padding:.55rem .85rem;text-decoration:none;color:inherit;font-size:.92rem}
+button,input{font:inherit}
+button{cursor:pointer}
+nav a:hover,nav button:hover{border-color:var(--white)}
+main{position:relative;width:min(100% - 2rem,32rem);margin:auto;padding-bottom:2rem}
+.stage{min-height:clamp(19rem,calc(52svh - 3rem),34rem);display:grid;place-items:end center;padding-bottom:2.6rem}
+.portrait{position:relative;margin:0;width:clamp(9rem,28vw,13rem);aspect-ratio:1;padding:.75rem;background:#080808;box-shadow:0 0 4rem #ffffff15;border:1px solid #ffffff70}
+.portrait::before,.portrait::after{position:absolute;content:"";width:1.25rem;height:1.25rem;pointer-events:none}
+.portrait::before{left:-5px;top:-5px;border-left:2px solid white;border-top:2px solid white}
+.portrait::after{right:-5px;bottom:-5px;border-right:2px solid white;border-bottom:2px solid white}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.music{background:#0b0b0bf2;border:1px solid var(--line);padding:.85rem}
+.search{display:flex;gap:.45rem}
+input{width:100%;min-width:0;background:#101010;border:1px solid var(--line);color:inherit;padding:.65rem .7rem;border-radius:0}
+.search button{padding:.55rem .8rem;background:var(--white);border:1px solid var(--white);color:#080808}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.status{color:var(--muted);font-size:.88rem;margin:.65rem 0 0}
+.status:empty,#results:empty{display:none}
+#copy-status{position:absolute;top:100%;margin:0;background:#090909;padding:.2rem .5rem}
+#results{list-style:none;padding:0;margin:.6rem 0 0;max-height:13rem;overflow:auto}
+.track{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.65rem;align-items:center;padding:.45rem;width:100%;color:inherit;background:none;border:0;text-align:left;overflow-wrap:anywhere}
+.track:hover,.track[aria-pressed=true]{background:#242424}
+.track img,.cover{display:grid;place-items:center;width:2.4rem;height:2.4rem;object-fit:cover;background:#252525;filter:grayscale(1)}
+.artist{display:block;color:var(--muted);font-size:.84rem}
+audio{display:block;width:100%;margin-top:.75rem}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<header class="top">
-  <h1>.Neveah's <em>Firmament</em></h1>
-  <nav aria-label="Socials and links">
-    <span id="links-empty">Socials coming soon</span>
-    <ul id="links" hidden></ul>
+<header>
+  <nav aria-label="Socials">
+    <a href="https://www.instagram.com/myriad.nev/">Instagram · @myriad.nev</a>
+    <button id="discord" type="button" aria-label="Copy Discord username k.gepetta_95442">Discord · k.gepetta_95442</button>
   </nav>
+  <p id="copy-status" class="status" role="status"></p>
 </header>
 <main>
-  <section aria-label="Music">
-    <form id="music-form" role="search">
-      <label class="visually-hidden" for="song">Song title or artist</label>
-      <div class="row">
-        <input id="song" type="search" placeholder="Search songs or artists" maxlength="120" required>
-        <button type="submit">Search</button>
-      </div>
+  <div class="stage">
+    <figure class="portrait">
+      <img src="data:image/jpeg;base64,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" alt="Instagram profile photo for @myriad.nev" width="150" height="150">
+    </figure>
+  </div>
+  <section class="music" aria-label="Music player">
+    <form class="search" role="search">
+      <input id="song" type="search" aria-label="Search songs or artists" placeholder="Search songs or artists" maxlength="120" required>
+      <button type="submit">Search</button>
     </form>
-    <p id="status" role="status"></p>
-    <ul id="results" aria-label="Song results"></ul>
-    <div id="player"></div>
+    <p id="status" class="status" role="status"></p>
+    <ul id="results" aria-label="Audius search results"></ul>
+    <audio id="player" controls preload="none" aria-label="Track playback" hidden></audio>
   </section>
 </main>
 <script>
-  // Add public links here, for example { label: "GitHub", url: "https://github.com/username" }.
-  const socialLinks = [];
-  const links = document.querySelector('#links');
-  if (socialLinks.length) {
-    document.querySelector('#links-empty').hidden = true;
-    links.hidden = false;
-    for (const { label, url } of socialLinks) {
-      const item = document.createElement('li');
-      const anchor = document.createElement('a');
-      anchor.textContent = label;
-      anchor.href = url;
-      item.append(anchor);
-      links.append(item);
+  const discord = document.querySelector('#discord');
+  const copyStatus = document.querySelector('#copy-status');
+  let copyTimer;
+  discord.addEventListener('click', async () => {
+    clearTimeout(copyTimer);
+    try {
+      await navigator.clipboard.writeText('k.gepetta_95442');
+      copyStatus.textContent = 'Discord username copied.';
+    } catch {
+      copyStatus.textContent = 'Discord username: k.gepetta_95442';
     }
-  }
+    copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+  });
 
-  const form = document.querySelector('#music-form');
+  const api = 'https://api.audius.co/v1/tracks';
+  const form = document.querySelector('.search');
   const status = document.querySelector('#status');
   const results = document.querySelector('#results');
   const player = document.querySelector('#player');
-  let searchNumber = 0;
-  let cancelSearch = () => {};
+  let searchController;
+  let selected;
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const term = document.querySelector('#song').value.trim();
-    if (!term) return;
-    cancelSearch();
+    const query = document.querySelector('#song').value.trim();
+    if (!query) return;
+    searchController?.abort();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    searchController = controller;
     results.replaceChildren();
-    status.textContent = 'Searching…';
-    // The iTunes Search API supports callbacks for browser-based search.
-    const callback = 'firmamentSearch' + ++searchNumber;
-    const script = document.createElement('script');
-    const params = new URLSearchParams({ term, media: 'music', entity: 'song', limit: '18', callback });
-    let timeout;
-    const cleanup = () => {
-      clearTimeout(timeout);
-      script.remove();
-      delete window[callback];
-    };
-    const fail = () => {
-      cleanup();
-      status.textContent = 'Search is unavailable right now. Try again in a moment.';
-    };
-    cancelSearch = cleanup;
-    window[callback] = data => {
-      cleanup();
-      const seen = new Set();
-      for (const track of data.results ?? []) {
-        const key = track.trackName + '|' + track.artistName;
-        if (seen.has(key) || !track.trackViewUrl || !track.trackId) continue;
-        const url = new URL(track.trackViewUrl);
-        if (!['music.apple.com', 'itunes.apple.com'].includes(url.hostname)
-            || !url.pathname.includes('/album/')) continue;
-        seen.add(key);
-        url.protocol = 'https:';
-        url.hostname = 'embed.music.apple.com';
-        url.search = new URLSearchParams({ i: track.trackId });
-        const row = document.createElement('li');
+    status.textContent = 'Searching Audius…';
+    try {
+      const params = new URLSearchParams({ query, limit: '20', app_name: 'myriad-nev' });
+      const response = await fetch(api + '/search?' + params, { signal: controller.signal });
+      if (!response.ok) throw new Error('Search failed');
+      const { data } = await response.json();
+      if (controller !== searchController) return;
+      const tracks = (data ?? []).filter(track => track.id && track.title && track.is_streamable !== false
+        && !track.is_gated && !track.preview_cid && !Object.keys(track.stream_conditions ?? {}).length).slice(0, 8);
+      for (const track of tracks) {
+        const item = document.createElement('li');
         const button = document.createElement('button');
-        const artist = document.createElement('span');
+        button.className = 'track';
         button.type = 'button';
+        button.setAttribute('aria-pressed', String(selected === track.id));
         const cover = document.createElement('span');
         cover.className = 'cover';
         cover.setAttribute('aria-hidden', 'true');
         cover.textContent = '♪';
-        if (/^https:\/\/[^/]+\.mzstatic\.com\//.test(track.artworkUrl100 ?? '')) {
-          const artwork = document.createElement('img');
-          artwork.src = track.artworkUrl100;
-          artwork.alt = '';
-          artwork.addEventListener('error', () => artwork.replaceWith('♪'), { once: true });
-          cover.replaceChildren(artwork);
+        const artwork = track.artwork?.['150x150'];
+        if (artwork?.startsWith('https://')) {
+          const image = document.createElement('img');
+          image.src = artwork;
+          image.alt = '';
+          image.addEventListener('error', () => image.replaceWith('♪'), { once: true });
+          cover.replaceChildren(image);
         }
-        const title = document.createElement('span');
-        title.textContent = track.trackName;
-        button.setAttribute('aria-pressed', 'false');
-        artist.textContent = track.artistName;
-        artist.className = 'track-artist';
-        title.append(artist);
-        button.append(cover, title);
-        button.addEventListener('click', () => {
+        const details = document.createElement('span');
+        details.textContent = track.title;
+        const artist = document.createElement('span');
+        artist.className = 'artist';
+        artist.textContent = track.user?.name ?? 'Audius artist';
+        details.append(artist);
+        button.append(cover, details);
+        button.addEventListener('click', async () => {
+          selected = track.id;
           results.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', 'true');
-          const embed = document.createElement('iframe');
-          embed.title = track.trackName + ' by ' + track.artistName + ' on Apple Music';
-          embed.allow = 'autoplay *; encrypted-media *';
-          url.searchParams.set('autoplay', '1');
-          embed.src = url.href;
-          player.replaceChildren(embed);
-          status.textContent = '';
+          player.hidden = false;
+          player.src = api + '/' + encodeURIComponent(track.id) + '/stream?app_name=myriad-nev';
+          status.textContent = track.title + ' · ' + artist.textContent;
+          try {
+            await player.play();
+          } catch (error) {
+            if (selected !== track.id || error.name === 'AbortError') return;
+            status.textContent = error.name === 'NotAllowedError'
+              ? 'Press play to start this track.'
+              : 'This track is unavailable. Try another result.';
+          }
         });
-        row.append(button);
-        results.append(row);
-        if (seen.size === 7) break;
+        item.append(button);
+        results.append(item);
       }
-      status.textContent = seen.size ? '' : 'No songs found. Try another title or artist.';
-    };
-    script.onerror = fail;
-    script.src = 'https://itunes.apple.com/search?' + params;
-    timeout = setTimeout(fail, 8500);
-    document.head.append(script);
+      status.textContent = tracks.length ? '' : 'No free matches on Audius. Try another title or artist.';
+    } catch {
+      if (controller === searchController) status.textContent = 'Music search is unavailable. Try again shortly.';
+    } finally {
+      clearTimeout(timeout);
+    }
   });
-
   const canvas = document.querySelector('#stars');
   const context = canvas.getContext('2d');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -171,7 +164,7 @@ iframe{display:block;width:100%;height:152px;border:0;border-radius:.2rem;margin
     const columns = 16;
     return {
       x: (index % columns + .2 + Math.random() * .6) / columns,
-      y: (Math.floor(index / columns) + .2 + Math.random() * .6) / 14,
+      y: (Math.floor(index / columns) + .2 + Math.random() * .6) / 12,
       size: .5 + Math.random() ** 3 * 1.25,
       opacity: .34 + Math.random() * .62,
       dx: 0, dy: 0
@@ -204,7 +197,7 @@ iframe{display:block;width:100%;height:152px;border:0;border-radius:.2rem;margin
         if (Math.abs(dx - star.dx) + Math.abs(dy - star.dy) > .03) moving = true;
         else { star.dx = dx; star.dy = dy; }
       }
-      context.fillStyle = 'rgba(224,231,255,' + star.opacity + ')';
+      context.fillStyle = 'rgba(192,231,255,' + star.opacity + ')';
       context.beginPath();
       context.arc(x + star.dx, y + star.dy, star.size, 0, Math.PI * 2);
       context.fill();
@@ -238,8 +231,7 @@ iframe{display:block;width:100%;height:152px;border:0;border-radius:.2rem;margin
       scheduleDraw();
     });
   }
+
 </script>
 </body>
 </html>
-
-
