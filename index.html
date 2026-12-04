@@ -89,6 +89,21 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
 body.listening .orb::before,body.listening .moon::before{animation-play-state:running}
 @keyframes spin-surface{to{background-position:64px 0}}
 @media(prefers-reduced-motion:reduce){.portrait,.portrait.screen,.orb::before,.moon::before{animation:none;transition:none}}
+body.themed{
+  --light:color-mix(in srgb,var(--accent) 38%,white);
+  --deep:color-mix(in srgb,var(--accent) 22%,#08090d);
+  --line:color-mix(in srgb,var(--accent) 48%,#646571);
+  --muted:color-mix(in srgb,var(--accent) 25%,#e1e3e8);
+  background:radial-gradient(ellipse at 20% 18%,color-mix(in srgb,var(--accent) 46%,#101019),transparent 58%),radial-gradient(ellipse at 80% 74%,color-mix(in srgb,var(--accent) 34%,#101018),transparent 62%),var(--deep);
+  color:#fafafa;background-attachment:fixed
+}
+.themed .music,.themed .portrait,.themed input{background:color-mix(in srgb,var(--accent) 12%,#0b0c11)}
+.themed .portrait{border-color:var(--light)}
+.themed .stage nav a,.themed .stage nav button{color:var(--light)}
+.themed .search button{background:var(--light);color:#101015}
+.themed .track:hover,.themed .track[aria-pressed=true]{background:var(--deep)}
+.themed .meteor{background:linear-gradient(90deg,transparent,var(--light))}
+.themed canvas{filter:drop-shadow(0 0 2px var(--accent))}
 </style>
 </head>
 <body>
@@ -192,6 +207,7 @@ body.listening .orb::before,body.listening .moon::before{animation-play-state:ru
     player.addEventListener(name, () => setSkyPlaying(false));
   }
   function setPalette(color) {
+    document.body.classList.add('themed'); scheduleDraw();
     document.body.style.setProperty('--accent', color);
     document.querySelector('.sky').style.setProperty('--planet', color);
     document.body.style.setProperty('--glow', 'color-mix(in srgb,' + color + ' 30%,#111)');
@@ -212,11 +228,18 @@ body.listening .orb::before,body.listening .moon::before{animation-play-state:ru
     image.onload = () => {
       if (selected !== track.id) return;
       const tile = document.createElement('canvas');
-      tile.width = tile.height = 1;
+      tile.width = tile.height = 16;
       const ctx = tile.getContext('2d');
-      ctx.drawImage(image, 0, 0, 1, 1);
-      const [r,g,b] = ctx.getImageData(0,0,1,1).data;
-      setPalette('rgb(' + [r,g,b].join(',') + ')');
+      ctx.drawImage(image, 0, 0, 16, 16);
+      const pixels = ctx.getImageData(0,0,16,16).data;
+      let best = -1, tint = '';
+      for (let i = 0; i < pixels.length; i += 4) {
+        const rgb = Array.from(pixels.slice(i,i+3));
+        const high = Math.max(...rgb), low = Math.min(...rgb);
+        const score = (high-low) * (1-Math.abs(high-180)/300) + high*.06;
+        if (score > best) { best = score; tint = 'rgb(' + rgb.join(',') + ')'; }
+      }
+      if (best > 18) setPalette(tint);
     };
     image.src = artwork;
   }
@@ -436,6 +459,7 @@ body.listening .orb::before,body.listening .moon::before{animation-play-state:ru
     frame = 0;
     let moving = false;
     context.clearRect(0, 0, innerWidth, innerHeight);
+    const starTint = document.body.style.getPropertyValue('--accent') || 'white';
     for (const star of stars) {
       const x = star.x * innerWidth;
       const y = star.y * innerHeight;
@@ -496,6 +520,7 @@ body.listening .orb::before,body.listening .moon::before{animation-play-state:ru
 </script>
 </body>
 </html>
+
 
 
 
