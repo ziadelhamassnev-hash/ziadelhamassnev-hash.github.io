@@ -78,6 +78,17 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
 @keyframes echo{0%{transform:scale(.2);opacity:.95}100%{transform:scale(21);opacity:0}}
 @keyframes dust{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(prefers-reduced-motion:reduce){.sky::before,.sky-event{display:none}}
+.portrait{transition:width .55s cubic-bezier(.22,.8,.26,1),padding .55s;max-width:100%}
+.portrait.screen{width:min(100%,32rem);aspect-ratio:auto;padding:.5rem;animation:unfold .55s ease-out}
+.portrait.screen>img{display:none}
+#portrait-screen iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:200px;border:0}
+@keyframes unfold{0%{transform:perspective(45rem) rotateY(-22deg) scale(.92)}100%{transform:none}}
+.orb,.moon{isolation:isolate}
+.orb::before,.moon::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(105deg,transparent 0 8px,#ffffff27 10px,transparent 15px 32px);background-size:64px 100%;animation:spin-surface 10s linear infinite;animation-play-state:paused}
+.moon::before{animation-direction:reverse;animation-duration:16s}
+body.listening .orb::before,body.listening .moon::before{animation-play-state:running}
+@keyframes spin-surface{to{background-position:64px 0}}
+@media(prefers-reduced-motion:reduce){.portrait,.portrait.screen,.orb::before,.moon::before{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -87,7 +98,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
   <div class="stage">
     <figure class="portrait">
       <img src="data:image/jpeg;base64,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" alt="Instagram profile photo for @myriad.nev" width="150" height="150">
-    </figure>
+    <div id="portrait-screen" hidden></div></figure>
 <header>
   <nav aria-label="Socials">
     <a href="https://www.instagram.com/myriad.nev/">Instagram · @myriad.nev</a>
@@ -162,7 +173,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
     eventTimer = setTimeout(burst, 1700);
   }
   function bindVideo() {
-    const frame = document.querySelector('#catalog-player iframe[src*="youtube.com/embed/"]');
+    const frame = document.querySelector('#portrait-screen iframe');
     if (!frame || !window.YT?.Player || frame.dataset.bound) return;
     frame.dataset.bound = 'true';
     videoController = new YT.Player(frame, {events:{
@@ -250,7 +261,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
           frame.allow = 'autoplay; encrypted-media; fullscreen';
           frame.height = '260';
           frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(selected) + '?autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-          catalogPlayer.replaceChildren(frame);
+          mountMedia(frame);
           results.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
           button.setAttribute('aria-pressed','true');
           setSkyPlaying(false); bindVideo();
@@ -265,6 +276,16 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
   }
   let catalogRequest = 0;
   const catalogPlayer = document.querySelector('#catalog-player');
+  const portraitScreen = document.querySelector('#portrait-screen');
+  function mountMedia(frame) {
+    const video = frame && new URL(frame.src).hostname === 'www.youtube.com';
+    portraitScreen.replaceChildren();
+    catalogPlayer.replaceChildren();
+    portraitScreen.hidden = !video;
+    portraitScreen.parentElement.classList.toggle('screen', Boolean(video));
+    if (frame) (video ? portraitScreen : catalogPlayer).append(frame);
+    if (video) portraitScreen.scrollIntoView({block:'nearest'});
+  }
   function searchCatalog(query, controller) {
     const callback = 'catalogMatches' + ++catalogRequest;
     const script = document.createElement('script');
@@ -311,7 +332,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
           const apple = new URL(track.trackViewUrl);
           apple.hostname = 'embed.music.apple.com';
           frame.src = video ? 'https://www.youtube.com/embed/Gf-fCJ6TkRU?autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : apple.href;
-          catalogPlayer.replaceChildren(frame);
+          mountMedia(frame);
           results.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
           button.setAttribute('aria-pressed','true');
           setSkyPlaying(false); bindVideo();
@@ -370,7 +391,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
         details.append(artist);
         button.append(cover, details);
         button.addEventListener('click', async () => {
-          catalogPlayer.replaceChildren();
+          mountMedia();
           selected = track.id;
           showTrack(track, artwork);
           results.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
@@ -475,6 +496,7 @@ body.listening .portrait{border-color:var(--accent);box-shadow:0 0 4rem color-mi
 </script>
 </body>
 </html>
+
 
 
 
