@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>@myriad.nev</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&display=swap">
 <style>
 :root{color-scheme:dark;--white:#f6f6f6;--muted:#b8b8b8;--line:#ffffff38}
 *{box-sizing:border-box}
@@ -13,7 +14,7 @@ body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#2
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 header{position:relative;z-index:1;display:flex;justify-content:center;padding:1.2rem .8rem}
 nav{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap}
-nav a,nav button{background:#0b0b0be8;border:1px solid var(--line);padding:.55rem .85rem;text-decoration:none;color:inherit;font-size:.92rem}
+nav a,nav button{background:#0b0b0be8;border:1px solid var(--line);padding:.55rem .85rem;text-decoration:none;color:inherit;font:500 1.03rem/1.45 "Source Serif 4", Georgia, serif}
 button,input{font:inherit}
 button{cursor:pointer}
 nav a:hover,nav button:hover{border-color:var(--white)}
@@ -25,6 +26,10 @@ main{position:relative;width:min(100% - 2rem,32rem);margin:auto;padding-bottom:2
 .portrait::after{right:-5px;bottom:-5px;border-right:2px solid white;border-bottom:2px solid white}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 .music{background:#0b0b0bf2;border:1px solid var(--line);padding:.85rem}
+.provider{display:flex;gap:.4rem;margin-bottom:.65rem}
+.provider button{color:inherit;background:none;border:1px solid var(--line);padding:.4rem .65rem;text-decoration:none;font-size:.9rem}
+.provider button[aria-pressed=true]{background:#eee;color:#080808;border-color:#eee}
+.spotify-frame{display:block;width:100%;height:152px;margin-top:.65rem;border:0}
 .search{display:flex;gap:.45rem}
 input{width:100%;min-width:0;background:#101010;border:1px solid var(--line);color:inherit;padding:.65rem .7rem;border-radius:0}
 .search button{padding:.55rem .8rem;background:var(--white);border:1px solid var(--white);color:#080808}
@@ -56,13 +61,27 @@ audio{display:block;width:100%;margin-top:.75rem}
     </figure>
   </div>
   <section class="music" aria-label="Music player">
-    <form class="search" role="search">
+    <div class="provider" role="group" aria-label="Music service">
+      <button id="spotify-tab" type="button" aria-pressed="true" aria-controls="spotify-panel">Spotify</button>
+      <button id="audius-tab" type="button" aria-pressed="false" aria-controls="audius-panel">Audius</button>
+    </div>
+    <div id="spotify-panel">
+      <form id="spotify-search" class="search" role="search">
+        <input id="spotify-query" type="search" aria-label="Search Spotify or paste a Spotify link" placeholder="Search Spotify or paste a Spotify link" maxlength="300" required>
+        <button type="submit">Go</button>
+      </form>
+      <p id="spotify-status" class="status" role="status">Search opens Spotify. Paste a track, album, or playlist link to play it here.</p>
+      <div id="spotify-player"></div>
+    </div>
+    <div id="audius-panel" hidden>
+    <form id="audius-search" class="search" role="search">
       <input id="song" type="search" aria-label="Search songs or artists" placeholder="Search songs or artists" maxlength="120" required>
       <button type="submit">Search</button>
     </form>
     <p id="status" class="status" role="status"></p>
     <ul id="results" aria-label="Audius search results"></ul>
     <audio id="player" controls preload="none" aria-label="Track playback" hidden></audio>
+    </div>
   </section>
 </main>
 <script>
@@ -80,8 +99,54 @@ audio{display:block;width:100%;margin-top:.75rem}
     copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
   });
 
+  const spotifyTab = document.querySelector('#spotify-tab');
+  const audiusTab = document.querySelector('#audius-tab');
+  const spotifyPanel = document.querySelector('#spotify-panel');
+  const audiusPanel = document.querySelector('#audius-panel');
+  const spotifyPlayer = document.querySelector('#spotify-player');
+  const spotifyStatus = document.querySelector('#spotify-status');
+
+  function selectService(spotify) {
+    spotifyTab.setAttribute('aria-pressed', String(spotify));
+    audiusTab.setAttribute('aria-pressed', String(!spotify));
+    spotifyPanel.hidden = !spotify;
+    audiusPanel.hidden = spotify;
+    if (spotify) document.querySelector('#player').pause();
+    else spotifyPlayer.replaceChildren();
+  }
+  spotifyTab.addEventListener('click', () => selectService(true));
+  audiusTab.addEventListener('click', () => selectService(false));
+  document.querySelector('#spotify-search').addEventListener('submit', event => {
+    event.preventDefault();
+    const query = document.querySelector('#spotify-query').value.trim();
+    if (!query) return;
+    if (!/^https?:\/\//i.test(query)) {
+      const search = 'https://open.spotify.com/search/' + encodeURIComponent(query);
+      const link = document.createElement('a');
+      link.href = search;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open Spotify search';
+      spotifyStatus.replaceChildren(link);
+      window.open(search, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const match = /^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist)\/([a-zA-Z0-9]{22})(?:[/?#]|$)/i.exec(query);
+    if (!match) {
+      spotifyStatus.textContent = 'Paste a track, album, or playlist link from open.spotify.com.';
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.className = 'spotify-frame';
+    frame.title = 'Spotify ' + match[1] + ' player';
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.src = 'https://open.spotify.com/embed/' + match[1].toLowerCase() + '/' + match[2] + '?theme=0';
+    spotifyPlayer.replaceChildren(frame);
+    spotifyStatus.textContent = 'Spotify may limit playback to a preview.';
+  });
+
   const api = 'https://api.audius.co/v1/tracks';
-  const form = document.querySelector('.search');
+  const form = document.querySelector('#audius-search');
   const status = document.querySelector('#status');
   const results = document.querySelector('#results');
   const player = document.querySelector('#player');
@@ -235,3 +300,4 @@ audio{display:block;width:100%;margin-top:.75rem}
 </script>
 </body>
 </html>
+
