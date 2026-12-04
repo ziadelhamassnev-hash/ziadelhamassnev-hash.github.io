@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>@myriad.nev</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--white:#f6f6f6;--muted:#b8b8b8;--line:#ffffff38}
 *{box-sizing:border-box}
@@ -43,6 +43,23 @@ input{width:100%;min-width:0;background:#101010;border:1px solid var(--line);col
 .track img,.cover{display:grid;place-items:center;width:2.4rem;height:2.4rem;object-fit:cover;background:#252525;filter:grayscale(1)}
 .artist{display:block;color:var(--muted);font-size:.84rem}
 audio{display:block;width:100%;margin-top:.75rem}
+body,nav a,nav button,button,input{font-family:"DM Sans",Arial,sans-serif}
+nav a,nav button{font-weight:500;font-size:.94rem}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;--planet:#777}
+.orb,.moon{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 28% 23%,#ddd,var(--planet) 27%,#121212 65%,#020202 80%);opacity:0;transition:opacity 1.4s;animation:drift 14s ease-in-out infinite alternate;animation-play-state:paused}
+.orb{width:clamp(4rem,13vw,11rem);aspect-ratio:1;left:6%;top:49%}
+.orb:after{content:"";position:absolute;inset:42% -22%;border:2px solid var(--planet);border-radius:50%;transform:rotate(-28deg)}
+.moon{width:clamp(2rem,6vw,6rem);aspect-ratio:1;right:8%;top:25%;animation-direction:alternate-reverse}
+body.listening .orb,body.listening .moon{opacity:.8;animation-play-state:running}
+.meteor{position:absolute;top:14%;left:68%;height:1px;width:65px;background:linear-gradient(90deg,transparent,#fff);animation:shoot 21s linear infinite}
+@keyframes shoot{0%,89%,100%{opacity:0;transform:rotate(32deg) translateX(-120px)}90%{opacity:.8}94%{opacity:0;transform:rotate(32deg) translateX(200px)}}
+@keyframes drift{to{transform:translateY(-20px) rotate(8deg)}}
+.track img{filter:none}
+#now{display:flex;align-items:center;gap:.8rem;margin-top:.8rem}
+#sleeve{width:4rem;height:4rem;object-fit:cover}
+#now small{display:block;color:var(--muted)}
+body.listening{background:radial-gradient(ellipse at 50% 45%,var(--glow,#222),#0b0b0b 43%,#050505 70%)}
+@media(prefers-reduced-motion:reduce){.orb,.moon,.meteor{animation:none;transition:none}.meteor{display:none}}
 </style>
 </head>
 <body>
@@ -54,33 +71,21 @@ audio{display:block;width:100%;margin-top:.75rem}
   </nav>
   <p id="copy-status" class="status" role="status"></p>
 </header>
-<main>
+<div class="sky" aria-hidden="true"><i class="orb"></i><i class="moon"></i><i class="meteor"></i></div><main>
   <div class="stage">
     <figure class="portrait">
       <img src="data:image/jpeg;base64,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" alt="Instagram profile photo for @myriad.nev" width="150" height="150">
     </figure>
   </div>
   <section class="music" aria-label="Music player">
-    <div class="provider" role="group" aria-label="Music service">
-      <button id="spotify-tab" type="button" aria-pressed="true" aria-controls="spotify-panel">Spotify</button>
-      <button id="audius-tab" type="button" aria-pressed="false" aria-controls="audius-panel">Audius</button>
-    </div>
-    <div id="spotify-panel">
-      <form id="spotify-search" class="search" role="search">
-        <input id="spotify-query" type="search" aria-label="Search Spotify or paste a Spotify link" placeholder="Search Spotify or paste a Spotify link" maxlength="300" required>
-        <button type="submit">Go</button>
-      </form>
-      <p id="spotify-status" class="status" role="status">Search opens Spotify. Paste a track, album, or playlist link to play it here.</p>
-      <div id="spotify-player"></div>
-    </div>
-    <div id="audius-panel" hidden>
+    <div>
     <form id="audius-search" class="search" role="search">
-      <input id="song" type="search" aria-label="Search songs or artists" placeholder="Search songs or artists" maxlength="120" required>
+      <input id="song" type="search" aria-label="Search songs or artists" placeholder="Search a song or artist…" maxlength="120" required>
       <button type="submit">Search</button>
     </form>
     <p id="status" class="status" role="status"></p>
     <ul id="results" aria-label="Audius search results"></ul>
-    <audio id="player" controls preload="none" aria-label="Track playback" hidden></audio>
+    <div id="now" hidden><img id="sleeve" alt="Selected track artwork"><div><strong id="playing-title"></strong><small id="playing-artist"></small></div></div><audio id="player" controls preload="none" aria-label="Track playback" hidden></audio>
     </div>
   </section>
 </main>
@@ -99,52 +104,6 @@ audio{display:block;width:100%;margin-top:.75rem}
     copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
   });
 
-  const spotifyTab = document.querySelector('#spotify-tab');
-  const audiusTab = document.querySelector('#audius-tab');
-  const spotifyPanel = document.querySelector('#spotify-panel');
-  const audiusPanel = document.querySelector('#audius-panel');
-  const spotifyPlayer = document.querySelector('#spotify-player');
-  const spotifyStatus = document.querySelector('#spotify-status');
-
-  function selectService(spotify) {
-    spotifyTab.setAttribute('aria-pressed', String(spotify));
-    audiusTab.setAttribute('aria-pressed', String(!spotify));
-    spotifyPanel.hidden = !spotify;
-    audiusPanel.hidden = spotify;
-    if (spotify) document.querySelector('#player').pause();
-    else spotifyPlayer.replaceChildren();
-  }
-  spotifyTab.addEventListener('click', () => selectService(true));
-  audiusTab.addEventListener('click', () => selectService(false));
-  document.querySelector('#spotify-search').addEventListener('submit', event => {
-    event.preventDefault();
-    const query = document.querySelector('#spotify-query').value.trim();
-    if (!query) return;
-    if (!/^https?:\/\//i.test(query)) {
-      const search = 'https://open.spotify.com/search/' + encodeURIComponent(query);
-      const link = document.createElement('a');
-      link.href = search;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Open Spotify search';
-      spotifyStatus.replaceChildren(link);
-      window.open(search, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    const match = /^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist)\/([a-zA-Z0-9]{22})(?:[/?#]|$)/i.exec(query);
-    if (!match) {
-      spotifyStatus.textContent = 'Paste a track, album, or playlist link from open.spotify.com.';
-      return;
-    }
-    const frame = document.createElement('iframe');
-    frame.className = 'spotify-frame';
-    frame.title = 'Spotify ' + match[1] + ' player';
-    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    frame.src = 'https://open.spotify.com/embed/' + match[1].toLowerCase() + '/' + match[2] + '?theme=0';
-    spotifyPlayer.replaceChildren(frame);
-    spotifyStatus.textContent = 'Spotify may limit playback to a preview.';
-  });
-
   const api = 'https://api.audius.co/v1/tracks';
   const form = document.querySelector('#audius-search');
   const status = document.querySelector('#status');
@@ -152,6 +111,38 @@ audio{display:block;width:100%;margin-top:.75rem}
   const player = document.querySelector('#player');
   let searchController;
   let selected;
+  player.addEventListener('playing', () => document.body.classList.add('listening'));
+  for (const name of ['pause','ended','error','waiting']) {
+    player.addEventListener(name, () => document.body.classList.remove('listening'));
+  }
+  function setPalette(color) {
+    document.querySelector('.sky').style.setProperty('--planet', color);
+    document.body.style.setProperty('--glow', 'color-mix(in srgb,' + color + ' 30%,#111)');
+  }
+  function showTrack(track, artwork) {
+    const sleeve = document.querySelector('#sleeve');
+    document.querySelector('#now').hidden = false;
+    document.querySelector('#playing-title').textContent = track.title;
+    document.querySelector('#playing-artist').textContent = track.user?.name || '';
+    sleeve.hidden = !artwork;
+    if (artwork) sleeve.src = artwork;
+    const seed = [...track.id].reduce((n,c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
+    setPalette('hsl(' + seed % 360 + ' 45% 58%)');
+    document.querySelector('.orb').style.animationDuration = (11 + seed % 12) + 's';
+    if (!artwork) return;
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = () => {
+      if (selected !== track.id) return;
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = 1;
+      const ctx = tile.getContext('2d');
+      ctx.drawImage(image, 0, 0, 1, 1);
+      const [r,g,b] = ctx.getImageData(0,0,1,1).data;
+      setPalette('rgb(' + [r,g,b].join(',') + ')');
+    };
+    image.src = artwork;
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -198,11 +189,12 @@ audio{display:block;width:100%;margin-top:.75rem}
         button.append(cover, details);
         button.addEventListener('click', async () => {
           selected = track.id;
+          showTrack(track, artwork);
           results.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', 'true');
           player.hidden = false;
           player.src = api + '/' + encodeURIComponent(track.id) + '/stream?app_name=myriad-nev';
-          status.textContent = track.title + ' · ' + artist.textContent;
+          status.textContent = '';
           try {
             await player.play();
           } catch (error) {
@@ -300,4 +292,5 @@ audio{display:block;width:100%;margin-top:.75rem}
 </script>
 </body>
 </html>
+
 
